@@ -30,7 +30,9 @@ err() {
 }
 
 date_conv() {
-    if [[ $1 =~ ^[0-9]+$ ]]; then
+    if [[ -z $1 ]]; then
+        echo "n/a"
+    elif [[ $1 =~ ^[0-9]+$ ]]; then
         date -d@"$1" -I 2>/dev/null || echo "n/a"
     else
         date -d "$1" -I 2>/dev/null || echo "n/a"
